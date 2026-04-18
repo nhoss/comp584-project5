@@ -1,0 +1,393 @@
+/* Root color variables for consistent design */
+:root {
+  --bg-dark: #08111f;
+  --bg-mid: #0f1b30;
+  --panel: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #f4f7fb;
+  --muted: #b7c4d9;
+  --gold: #ffbf47;
+  --gold-dark: #ff9c1a;
+  --blue: #7ddcff;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --radius-xl: 26px;
+  --radius-lg: 18px;
+}
+
+/* Basic reset */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling for anchor jumps */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Overall page styling */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(125, 220, 255, 0.18), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(255, 191, 71, 0.14), transparent 26%),
+    linear-gradient(135deg, #07101d, #0d1730 55%, #10203d);
+  min-height: 100vh;
+}
+
+/* Main content wrapper */
+.page-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.2rem 0 3rem;
+}
+
+/* Shared panel styling */
+.panel,
+.hero-panel,
+.brewery-card,
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Hero section spacing */
+.hero-panel {
+  padding: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Upper label style */
+.eyebrow,
+.section-label,
+.status-pill,
+.stat-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+}
+
+/* Muted text tone */
+.eyebrow,
+.section-label,
+.panel-text,
+.brewery-location,
+.brewery-address,
+.stat-title {
+  color: var(--muted);
+}
+
+/* Heading defaults */
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+/* Hero title */
+h1 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  margin-bottom: 0.5rem;
+}
+
+/* Hero paragraph */
+.hero-text {
+  max-width: 70ch;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* Two-column layout for the first row */
+.top-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Shared panel padding */
+.loop-panel,
+.search-panel,
+.results-panel {
+  padding: 1.5rem;
+}
+
+/* Text under section titles */
+.panel-text {
+  line-height: 1.65;
+}
+
+/* Animation demo area */
+.animation-stage {
+  position: relative;
+  min-height: 370px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at center, rgba(125, 220, 255, 0.12), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  margin-top: 1.25rem;
+}
+
+/* Rotating ring base style */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(125, 220, 255, 0.45);
+}
+
+/* First ring size */
+.ring-one {
+  width: 180px;
+  height: 180px;
+}
+
+/* Second ring size */
+.ring-two {
+  width: 280px;
+  height: 280px;
+  border-color: rgba(255, 191, 71, 0.35);
+}
+
+/* Wrapper for glass and bubbles */
+.beer-wrap {
+  position: relative;
+  width: 180px;
+  height: 240px;
+  display: grid;
+  place-items: end center;
+}
+
+/* Beer glass body */
+.beer-glass {
+  position: relative;
+  width: 120px;
+  height: 170px;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Liquid inside the glass */
+.beer-fill {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 78%;
+  background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+}
+
+/* Foam on top of the glass */
+.foam {
+  position: absolute;
+  bottom: 146px;
+  width: 132px;
+  height: 42px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #eef5ff);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.18);
+}
+
+/* Shared bubble styling */
+.bubble {
+  position: absolute;
+  bottom: 40px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+}
+
+/* Individual bubble positions */
+.bubble-one {
+  left: 34px;
+}
+
+.bubble-two {
+  left: 82px;
+  width: 14px;
+  height: 14px;
+}
+
+.bubble-three {
+  right: 28px;
+  width: 12px;
+  height: 12px;
+}
+
+/* Caption under the animation */
+.loop-code-note {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Search form layout */
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+/* Label alignment */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+/* Input and select styling */
+input,
+select {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font: inherit;
+}
+
+/* Select dropdown option readability */
+option {
+  color: #111;
+}
+
+/* Main action button */
+.primary-button {
+  grid-column: 1 / -1;
+  border: none;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  color: #08111f;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  transition: transform 180ms ease;
+}
+
+/* Slight hover lift for the button */
+.primary-button:hover {
+  transform: translateY(-2px);
+}
+
+/* Stats cards beneath the form */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+/* Individual stat card */
+.stat-card {
+  padding: 1rem;
+}
+
+/* Larger number in stat cards */
+.stat-card strong {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 1.1rem;
+}
+
+/* Results heading uses flexbox */
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Status pill */
+.status-pill {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive card grid for API results */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+/* Brewery result card */
+.brewery-card {
+  padding: 1.15rem;
+}
+
+/* Top row inside each brewery card */
+.card-top-row,
+.card-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+/* Pills inside cards */
+.pill {
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+}
+
+/* Brewery name styling */
+.brewery-name {
+  margin: 0.9rem 0 0.45rem;
+}
+
+/* Button-style links */
+.card-button {
+  text-decoration: none;
+  color: var(--text);
+  padding: 0.72rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Responsive layout adjustments */
+@media (max-width: 920px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Smaller screen adjustments */
+@media (max-width: 640px) {
+  .search-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .animation-stage {
+    min-height: 320px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+}

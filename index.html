@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loop & Brewery Explorer</title>
+
+  <!-- Page description for the browser and search previews -->
+  <meta
+    name="description"
+    content="A static webpage that demonstrates anime.js loop animation and pulls live brewery data from a public API using fetch()."
+  />
+
+  <!-- Google Font for cleaner typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Main page wrapper -->
+  <div class="page-shell">
+    <!-- Hero section introduces the project -->
+    <header class="hero-panel">
+      <p class="eyebrow">Anime.js loop + live API data</p>
+      <h1>Loop & Brewery Explorer</h1>
+      <p class="hero-text">
+        This webpage visibly demonstrates the <strong>loop</strong> animation setting with Anime.js
+        while also pulling <strong>live brewery data</strong> from a public API using <code>fetch()</code>.
+      </p>
+    </header>
+
+    <!-- Two-column layout for the animation demo and controls -->
+    <section class="top-grid">
+      <!-- Visible loop animation showcase -->
+      <section class="panel loop-panel">
+        <p class="section-label">Loop animation showcase</p>
+        <h2>Always-running Anime.js loop demo</h2>
+        <p class="panel-text">
+          The beer glass, bubbles, and rotating rings below are all animated with
+          <code>loop: true</code> so the motion never stops.
+        </p>
+
+        <!-- Animation stage -->
+        <div class="animation-stage">
+          <!-- Rotating outer rings -->
+          <div class="ring ring-one"></div>
+          <div class="ring ring-two"></div>
+
+          <!-- Beer glass illustration -->
+          <div class="beer-wrap">
+            <div class="bubble bubble-one"></div>
+            <div class="bubble bubble-two"></div>
+            <div class="bubble bubble-three"></div>
+            <div class="foam"></div>
+            <div class="beer-glass" id="beerGlass">
+              <div class="beer-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small caption to explain what the animation is doing -->
+        <div class="loop-code-note">
+          <p><strong>Loop being shown:</strong> rotate, bounce, rise, and pulse animations running continuously.</p>
+        </div>
+      </section>
+
+      <!-- Search panel for the API -->
+      <section class="panel search-panel">
+        <p class="section-label">API search</p>
+        <h2>Pull brewery data from a public API</h2>
+        <p class="panel-text">
+          Search by state, city, and brewery type. Results are loaded live from Open Brewery DB.
+        </p>
+
+        <!-- Search form -->
+        <form id="searchForm" class="search-grid">
+          <label>
+            <span>State</span>
+            <input id="stateInput" type="text" placeholder="California" value="California" />
+          </label>
+
+          <label>
+            <span>City</span>
+            <input id="cityInput" type="text" placeholder="San Diego" />
+          </label>
+
+          <label>
+            <span>Type</span>
+            <select id="typeInput">
+              <option value="">Any type</option>
+              <option value="micro">Micro</option>
+              <option value="nano">Nano</option>
+              <option value="regional">Regional</option>
+              <option value="brewpub">Brewpub</option>
+              <option value="large">Large</option>
+              <option value="planning">Planning</option>
+              <option value="contract">Contract</option>
+              <option value="proprietor">Proprietor</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Results</span>
+            <select id="limitInput">
+              <option value="6">6</option>
+              <option value="9" selected>9</option>
+              <option value="12">12</option>
+            </select>
+          </label>
+
+          <button type="submit" class="primary-button">Load Breweries</button>
+        </form>
+
+        <!-- Quick stats tied to the API data -->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-title">Results</span>
+            <strong id="countStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-title">Common Type</span>
+            <strong id="typeStat">—</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-title">Location</span>
+            <strong id="locationStat">—</strong>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- API results section -->
+    <section class="results-panel panel">
+      <div class="results-heading">
+        <div>
+          <p class="section-label">Live results</p>
+          <h2>Brewery cards from the API</h2>
+        </div>
+        <p id="statusMessage" class="status-pill">Ready</p>
+      </div>
+
+      <p id="summaryText" class="panel-text">
+        Submit the form to load brewery data from the API.
+      </p>
+
+      <!-- Where API cards are inserted -->
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+  </div>
+
+  <!-- Template used to generate each brewery card -->
+  <template id="breweryCardTemplate">
+    <article class="brewery-card">
+      <div class="card-top-row">
+        <span class="pill brewery-type"></span>
+        <span class="pill brewery-country"></span>
+      </div>
+      <h3 class="brewery-name"></h3>
+      <p class="brewery-location"></p>
+      <p class="brewery-address"></p>
+      <div class="card-links">
+        <a class="card-button website-link" target="_blank" rel="noopener noreferrer">Website</a>
+        <a class="card-button map-link" target="_blank" rel="noopener noreferrer">Map</a>
+      </div>
+    </article>
+  </template>
+
+  <!-- Anime.js library for loop animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+  <!-- Main JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
